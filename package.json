@@ -9,13 +9,21 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.26",
+    "better-auth": "^1.7.26",
+    "lucide-react": "^1.77.0",
+    "mongodb": "^7.9.1",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-hot-toast": "^2.6.1",
+    "resend": "^6.39.0"
   },
   "devDependencies": {
+    "@gravity-ui/icons": "^2.23.1",
     "@tailwindcss/turbopack": "4.3.3",
     "babel-plugin-react-compiler": "1.0.0",
+    "daisyui": "^5.8.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3"
