@@ -1,88 +1,68 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Bookmark, Dumbbell } from "lucide-react";
 
-export default function WorkoutCard({ workout }) {
-  const [isFavorite, setIsFavorite] = useState(false);
+export default function WorkoutCard({ workout, isFavorite = false, onToggleFavorite }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="group flex h-full flex-col bg-stone-900/60 border border-stone-800/80 rounded-xl overflow-hidden transition-all duration-200 hover:border-stone-700/80">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-900">
-        {!imageError && workout.image ? (
-          <img
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-stone-800/80 bg-stone-900/60 transition hover:border-stone-600">
+      <div className="relative aspect-[4/3] overflow-hidden bg-stone-900">
+        {workout.image && !imageError ? (
+          <Image
             src={workout.image}
             alt={workout.title}
             onError={() => setImageError(true)}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-stone-500 bg-stone-900">
-            <Dumbbell className="w-10 h-10 mb-2 text-stone-600" />
-            <span className="text-xs uppercase tracking-wider font-medium text-stone-400">
-              {workout.category}
-            </span>
+          <div className="absolute inset-0 flex items-center justify-center text-stone-600">
+            <Dumbbell className="h-10 w-10" />
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={(e) => {
-            // Card is wrapped in a Link, so stop navigation when saving
-            e.preventDefault();
-            e.stopPropagation();
-            setIsFavorite(!isFavorite);
-          }}
-          aria-label={isFavorite ? "Remove from saved" : "Save workout"}
-          className="absolute top-3 right-3 p-2 rounded-lg bg-stone-950/80 backdrop-blur-md border border-stone-800 text-stone-300 hover:text-amber-400 hover:border-stone-700 transition-colors shadow-sm"
-        >
-          <Bookmark
-            className={`w-4 h-4 ${
-              isFavorite ? "fill-amber-400 text-amber-400" : ""
-            }`}
-          />
-        </button>
+        {onToggleFavorite ? (
+          <button
+            type="button"
+            onClick={() => onToggleFavorite(workout.id)}
+            aria-label={isFavorite ? "Remove saved workout" : "Save workout"}
+            aria-pressed={isFavorite}
+            className="absolute right-3 top-3 z-10 rounded-lg border border-stone-700 bg-stone-950/90 p-2 text-stone-200 transition hover:text-amber-400"
+          >
+            <Bookmark className={`h-4 w-4 ${isFavorite ? "fill-amber-400 text-amber-400" : ""}`} />
+          </button>
+        ) : null}
 
-        <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-stone-950/80 backdrop-blur-md border border-stone-800/80 text-xs font-medium text-stone-200">
+        <span className="absolute bottom-3 left-3 rounded-md border border-stone-700 bg-stone-950/90 px-2.5 py-1 text-xs font-medium text-stone-200">
           {workout.level}
-        </div>
+        </span>
       </div>
 
-      <div className="flex flex-col flex-1 p-5">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-400 mb-2 font-mono tabular-nums">
-          <span className="text-amber-400/90 font-medium">
-            {workout.category}
-          </span>
-          <span aria-hidden="true" className="text-stone-600">·</span>
+      <Link href={`/workouts/${encodeURIComponent(workout.id)}`} className="flex flex-1 flex-col p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+        <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-mono text-stone-400">
+          <span className="font-medium text-amber-400">{workout.category}</span>
+          <span aria-hidden="true">·</span>
           <span>{workout.duration} mins</span>
-          <span aria-hidden="true" className="text-stone-600">·</span>
+          <span aria-hidden="true">·</span>
           <span>{workout.calories} kcal</span>
-          <span aria-hidden="true" className="text-stone-600">·</span>
-          <span>{workout.exercises ? workout.exercises.length : 0} exercises</span>
         </div>
-
-        <h3 className="text-lg font-bold text-stone-100 mb-1.5 line-clamp-1">
-          {workout.title}
-        </h3>
-
-        <p className="text-sm text-stone-400 line-clamp-2 mb-4 leading-relaxed flex-1">
+        <h3 className="mb-1.5 line-clamp-1 text-lg font-bold text-stone-100">{workout.title}</h3>
+        <p className="mb-4 line-clamp-2 flex-1 text-sm leading-relaxed text-stone-400">
           {workout.tagline || workout.description}
         </p>
-
-        <div className="pt-3 border-t border-stone-800/60 flex items-center justify-between text-xs">
-          <div className="text-stone-400 truncate max-w-[200px]">
+        <div className="flex items-center justify-between border-t border-stone-800/60 pt-3 text-xs">
+          <span className="truncate text-stone-300">
             <span className="text-stone-500">Focus: </span>
-            <span className="text-stone-300">
-              {(workout.targetMuscles || []).slice(0, 3).join(", ")}
-            </span>
-          </div>
-
-          <span className="text-xs font-medium text-amber-400 select-none">
-            View Plan →
+            {(workout.targetMuscles || []).slice(0, 3).join(", ")}
           </span>
+          <span className="ml-3 shrink-0 font-medium text-amber-400">View plan →</span>
         </div>
-      </div>
+      </Link>
     </article>
   );
 }

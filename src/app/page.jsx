@@ -1,8 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import WorkoutCard from "./components/workouts";
-import { workouts } from "./data/workouts";
+import WorkoutExplorer from "./components/WorkoutExplorer";
 
 const categories = [
   {
@@ -53,16 +52,12 @@ const stats = [
 ];
 
 export default function HomePage() {
-  const featured = workouts.slice(0, 3);
-
   return (
     <main className="overflow-hidden bg-white text-[#171717]">
 
-      {/* HERO SECTION */}
       <section className="mx-auto max-w-[1400px] px-5 pb-16 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
-          {/* Hero content */}
           <div>
             <div className="mb-7 flex items-center gap-3">
               <span className="h-[3px] w-9 bg-[#E63946]" />
@@ -115,7 +110,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero image */}
           <div className="relative">
             <div className="relative aspect-[4/4.5] overflow-hidden bg-neutral-100">
               <Image
@@ -147,7 +141,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CATEGORY SECTION */}
       <section className="bg-[#F6F7F4] py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
 
@@ -211,7 +204,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED WORKOUTS */}
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
 
@@ -238,22 +230,13 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((workout) => (
-              <Link
-                key={workout.id}
-                href={`/workouts/${workout.id}`}
-                className="block"
-              >
-                <WorkoutCard workout={workout} />
-              </Link>
-            ))}
+          <div className="mt-12">
+            <WorkoutExplorer featured />
           </div>
 
         </div>
       </section>
 
-      {/* FEATURES */}
       <section className="bg-[#171717] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
 
@@ -290,7 +273,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PROMOTIONAL IMAGE SECTION */}
       <section className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="relative min-h-[420px] overflow-hidden bg-neutral-900 sm:min-h-[520px]">
 
@@ -333,7 +315,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
       <section className="border-t border-neutral-200 bg-[#F6F7F4] px-5 py-20 text-center sm:py-28">
 
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E63946]">

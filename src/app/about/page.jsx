@@ -61,7 +61,6 @@ export default function AboutPage() {
           </Link>
         </section>
 
-        {/* Stats */}
         <section className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {stats.map((s) => (
             <div
@@ -113,7 +112,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Features */}
         <section className="mt-24">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-widest text-[#16834A]">
@@ -154,7 +152,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CTA */}
         <section className="mt-24 overflow-hidden rounded-3xl bg-[#E63946] px-6 py-14 text-center text-white shadow-lg sm:px-12">
           <h2 className="text-3xl font-extrabold sm:text-4xl">
             Ready to get moving?

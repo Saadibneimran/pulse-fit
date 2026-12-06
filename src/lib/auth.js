@@ -1,14 +1,18 @@
 import { Resend } from 'resend';
 import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-
-const client = new MongoClient(process.env.BETTER_AUTH_DB_URL);
-const db = client.db("better-auth-db");
+import { client, db } from "@/lib/mongodb";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 
 export const auth = betterAuth({
+    baseURL: process.env.BETTER_AUTH_URL,
+    account: {
+        accountLinking: {
+            enabled: true,
+            trustedProviders: ["google"],
+        },
+    },
     emailAndPassword: {
         enabled: true,
         requireEmailVerification: true,
@@ -18,7 +22,7 @@ export const auth = betterAuth({
             console.log('sendVerificationEmail called for', user.email);
 
         const { data, error } = await resend.emails.send({
-            from: 'PulseFit <onboarding@resend.dev>', // use your verified domain in production
+            from: 'PulseFit <onboarding@resend.dev>', 
             to: user.email,
             subject: 'Verify your email for PulseFit',
             html: `<p>Click <a href="${url}">here</a> to verify your email.</p>`,

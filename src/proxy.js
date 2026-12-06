@@ -1,14 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
-import { headers } from "next/headers";
+import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 
 export async function proxy(request) {
     const session = await auth.api.getSession({
-        headers: await headers()
+        headers: request.headers
     })
 
     if(!session) {
-        return NextResponse.redirect(new URL("/sign-in", request.url));
+        const signInUrl = new URL("/sign-in", request.url);
+        signInUrl.searchParams.set("callbackURL", request.nextUrl.pathname);
+        return NextResponse.redirect(signInUrl);
     }
 
     return NextResponse.next();
@@ -16,9 +17,7 @@ export async function proxy(request) {
 
 export const config = {
   matcher: [
-    "/profile",
-    "/workouts",
-    "/about"
-    
+    "/profile/:path*",
+    "/dashboard/:path*"
 ], 
 };

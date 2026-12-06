@@ -27,7 +27,6 @@ const router = useRouter();
       return;
     }
 router.push("/sign-in");
-   // console.log("Sign up successful:", resData);
   };
     const handleGoogleSignIn = async () => {
     const resdata = await signIn.social({
@@ -52,7 +51,6 @@ router.push("/sign-in");
             Create Account
           </h2>
 
-          {/* Name */}
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Name</legend>
 
@@ -70,7 +68,6 @@ router.push("/sign-in");
             </p>
           </fieldset>
 
-          {/* Email */}
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Email</legend>
 
@@ -83,7 +80,6 @@ router.push("/sign-in");
             />
           </fieldset>
 
-          {/* Password */}
          <fieldset className="fieldset">
             <legend className="fieldset-legend">Password</legend>
 

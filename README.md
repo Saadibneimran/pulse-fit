@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## PulseFit backend
 
-## Getting Started
+PulseFit uses the existing MongoDB database named `better-auth-db`. On the first workout API request after a catalog update, the seven starter plans from `src/app/data/workouts.js` are added to the `workouts` collection. Versioned `appMetadata` markers prevent the starter plans from being reseeded after that. Existing plan edits are kept; the one-time catalog update only replaces the three old broken image paths with the matching PNG paths. User data is stored separately in `workoutFavorites` and `workoutCompletions` collections.
 
-First, run the development server:
+Add this server-only setting to `.env.local` to enable workout plan management endpoints:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```env
+WORKOUT_ADMIN_EMAILS=you@example.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use a comma-separated list for multiple administrators. The email must match the signed-in account, and that account must have a verified email. Without this setting, workout browsing, favorites, completion tracking, and the dashboard still work, but plan create/update/delete requests return `403`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### API routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `GET /api/workouts` — list plans; accepts `q`, `category`, `level`, and `limit` query parameters.
+- `GET /api/workouts/:id` — load one plan.
+- `POST /api/workouts` — create a plan (admin only).
+- `PATCH /api/workouts` — update a plan; body includes its `id` and complete workout fields (admin only).
+- `DELETE /api/workouts?id=:id` — remove a plan (admin only).
+- `GET /api/me/favorites` — list the signed-in user’s favorite IDs.
+- `PUT` and `DELETE /api/me/favorites/:workoutId` — save or remove a favorite.
+- `GET /api/me/progress` — read the signed-in user’s completion history.
+- `POST /api/me/progress` — record a completion with `workoutId`, optional `durationMinutes`, and optional `note`.
+- `GET /api/me/dashboard` — return that user’s favorite plans, recent sessions, totals, and streak.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Personal routes verify the Better Auth session on the server. Never put MongoDB or auth secrets in a `NEXT_PUBLIC_` environment variable.

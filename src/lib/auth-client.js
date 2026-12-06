@@ -1,7 +1,6 @@
 import { createAuthClient } from "better-auth/react";
 
-export const authClient = createAuthClient({
-    baseURL: "http://localhost:3000"
-});
+// The client and auth API share the app's origin in local and deployed builds.
+export const authClient = createAuthClient();
 
-export const { signIn, signUp, signOut, updateUser, useSession } = authClient
+export const { signIn, signUp, signOut, updateUser,requestPasswordReset,requestPassword, useSession } = authClient

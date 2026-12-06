@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import { signIn } from "@/lib/auth-client";
+import Link from "next/link";
 
 const SignInPage = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -14,12 +15,16 @@ const SignInPage = () => {
 
     const email = formData.get("email");
     const password = formData.get("password");
+    const requestedCallback = new URLSearchParams(window.location.search).get("callbackURL");
+    const callbackURL = requestedCallback?.startsWith("/") && !requestedCallback.startsWith("//")
+      ? requestedCallback
+      : "/";
 
     const { data, error } = await signIn.email({
       email,
       password,
       rememberMe: true,
-      callbackURL: "/",
+      callbackURL,
     });
 
     if (error) {
@@ -92,6 +97,11 @@ const SignInPage = () => {
           </div>
         </div>
       </form>
+      <p>
+        <small> Forget your password? 
+          <Link className="text-blue-4 underline" href="/forgot-password">Click here</Link>
+        </small>
+      </p>
     </div>
   );
 };
