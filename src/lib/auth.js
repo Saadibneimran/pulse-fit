@@ -22,7 +22,7 @@ export const auth = betterAuth({
             console.log('sendVerificationEmail called for', user.email);
 
         const { data, error } = await resend.emails.send({
-            from: 'PulseFit <onboarding@resend.dev>', 
+            from: process.env.RESEND_FROM_EMAIL || 'PulseFit <onboarding@resend.dev>',
             to: user.email,
             subject: 'Verify your email for PulseFit',
             html: `<p>Click <a href="${url}">here</a> to verify your email.</p>`,
@@ -35,8 +35,9 @@ export const auth = betterAuth({
         console.log('Verification email sent:', data?.id);
     },
     sendOnSignUp: true,
+    sendOnSignIn: true,
     autoSignInAfterVerification: true,
-    expiresIn: 60 * 60 * 24, // note: expiresIn is in SECONDS, not milliseconds
+    expiresIn: 60 * 60 * 24, 
 },
     socialProviders: {
         google: {

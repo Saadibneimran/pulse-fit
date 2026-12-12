@@ -10,7 +10,9 @@ if (!mongoUri) {
 const globalForMongo = globalThis;
 
 export const client =
-  globalForMongo.mongoClient ?? new MongoClient(mongoUri);
+  globalForMongo.mongoClient ?? new MongoClient(mongoUri, {
+    serverSelectionTimeoutMS: 10000,
+  });
 
 if (!globalForMongo.mongoClient) {
   globalForMongo.mongoClient = client;

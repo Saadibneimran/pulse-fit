@@ -24,3 +24,5 @@ Use a comma-separated list for multiple administrators. The email must match the
 - `GET /api/me/dashboard` — return that user’s favorite plans, recent sessions, totals, and streak.
 
 Personal routes verify the Better Auth session on the server. Never put MongoDB or auth secrets in a `NEXT_PUBLIC_` environment variable.
+
+Email verification uses Resend. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in `.env.local`. `RESEND_FROM_EMAIL` must use a sender address on a domain verified in Resend. The default `onboarding@resend.dev` sender is for Resend testing.
